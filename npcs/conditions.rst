@@ -228,6 +228,16 @@ Quest
 
 **Condition_#_Ignore_NPC** *flag*: Player does not need to be talking to an NPC within 20 meters for the quest to be completable and turned in.
 
+**Condition_#_Reset** *flag*: What this does for quest conditions depends on ``Status``:
+
+- ``Active``: The quest is abandoned. It is removed from the player's quest list, and its ``AbandonmentRewards`` are granted.
+
+- ``Ready``: The quest is turned in. It is marked as completed, the quest's own conditions are applied, and its ``Rewards`` are granted. Nothing happens if the quest isn't ready, or if the player isn't talking to an NPC within 20 meters and ``Ignore_NPC`` isn't set.
+
+- ``Completed``: The flag marking the quest as completed is removed, making the quest available again.
+
+- ``None``: Not supported. An error is logged when the asset loads, and nothing is reset.
+
 Reputation
 ``````````
 
