@@ -37,7 +37,7 @@ Farm Asset Properties
 
 **Harvest_Reward_Experience** *uint*: The amount of experience gained upon harvesting. Defaults to 1.
 
-**Ignore_Soil_Restrictions** *bool*: If false, only allow placement on Soil Materials. If true, allow placement anywhere. Default to false.
+**Ignore_Soil_Restrictions** *flag*: Allow placement anywhere. By default, placement is only allowed on Soil Materials.
 
 **Rain_Affects_Growth** *bool*: If true, the plant will fully finish growing after rainy weather. Defaults to true.
 

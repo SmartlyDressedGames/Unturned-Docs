@@ -225,7 +225,7 @@ Ranged weapons have a significant number of properties. To make navigating these
      - :ref:`int32 <doc_data_builtin_types>`
      - ``0``
    * - :ref:`Fire_Delay_Seconds <doc_item_asset_gun:fire_delay_seconds>`
-     - :ref:`int32 <doc_data_builtin_types>`
+     - :ref:`float32 <doc_data_builtin_types>`
      - ``0``
    * - :ref:`Firerate <doc_item_asset_gun:firerate>`
      - :ref:`uint8 <doc_data_builtin_types>`
@@ -933,8 +933,8 @@ GUID or legacy ID of the effect that should be used for explosions caused by ``A
 
 .. _doc_item_asset_gun:fire_delay_seconds:
 
-Fire_Delay_Seconds :ref:`int32 <doc_data_builtin_types>` ``0``
-::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Fire_Delay_Seconds :ref:`float32 <doc_data_builtin_types>` ``0``
+::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
 Delay before the weapon is actually fired, in seconds.
 

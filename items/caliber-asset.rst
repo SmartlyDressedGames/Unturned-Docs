@@ -48,7 +48,7 @@ Properties
      - :ref:`bool <doc_data_builtin_types>`
      - ``true``
    * - :ref:`Firerate <doc_item_asset_caliber:firerate>`
-     - :ref:`uint8 <doc_data_builtin_types>`
+     - :ref:`int32 <doc_data_builtin_types>`
      - ``0``
    * - :ref:`Instantiated_Attachment_Name_Override <doc_item_asset_caliber:instantiated_attachment_name_override>`
      - :ref:`string <doc_data_builtin_types>`
@@ -168,7 +168,7 @@ When ``false``, colliders are not destroyed when the attached ranged weapon's co
 
 .. _doc_item_asset_caliber:firerate:
 
-Firerate :ref:`uint8 <doc_data_builtin_types>` ``0``
+Firerate :ref:`int32 <doc_data_builtin_types>` ``0``
 ::::::::::::::::::::::::::::::::::::::::::::::::::::
 
 The value of the attached ranged weapon's :ref:`Firerate <doc_item_asset_gun:firerate>` property is reduced by the value of this property. A larger decrease will allow for the ranged weapon to fire more often.

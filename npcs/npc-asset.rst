@@ -33,7 +33,7 @@ Holiday outfits
 
 NPC characters can have event-specific outfits, which will only appear during the assigned seasonal event.
 
-**Has_Halloween_Outfit** *flag*: Specified if event-specific clothing should be worn during the Halloween event.
+**Has_Halloween_Outfit** *bool*: If true, event-specific clothing is worn during the Halloween event. Defaults to false.
 
 **Halloween_Shirt** *uint16* or *GUID*: ID or GUID of shirt to wear during the Halloween event.
 
@@ -49,7 +49,7 @@ NPC characters can have event-specific outfits, which will only appear during th
 
 **Halloween_Glasses** *uint16* or *GUID*: ID or GUID of glasses to wear during the Halloween event.
 
-**Has_Christmas_Outfit** *flag*: Specified if event-specific clothing should be worn during the Festive event.
+**Has_Christmas_Outfit** *bool*: If true, event-specific clothing is worn during the Festive event. Defaults to false.
 
 **Christmas_Shirt** *uint16* or *GUID*: ID or GUID of shirt to wear.
 

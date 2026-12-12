@@ -29,11 +29,11 @@ Compare left-hand flag A, to right-hand flag B.
 
 **Condition_#_A_ID** *uint16*: Left-hand flag ID.
 
-**Condition_#_Allow_A_Unset** *bool*: Pass condition flag onto player, if they do not have the flag already.
+**Condition_#_Allow_A_Unset** *flag*: If the player does not have flag A yet, compare using a value of 0 rather than failing the condition.
 
 **Condition_#_B_ID** *uint16*: Right-hand flag ID.
 
-**Condition_#_Allow_B_Unset** *bool*: Pass condition if player does not have the flag yet.
+**Condition_#_Allow_B_Unset** *flag*: If the player does not have flag B yet, compare using a value of 0 rather than failing the condition.
 
 Date_Counter
 ````````````
