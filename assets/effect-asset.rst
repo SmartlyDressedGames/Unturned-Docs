@@ -18,7 +18,7 @@ General data
 
 **Lifetime_Spread** *float*: Variation on the duration of the effect. A random value is chosen between the specified spread value, and the negative of that spread value. Default is 4 seconds.
 
-**Gore** *bool*: Effect is hidden when gore is disabled.
+**Gore** *flag*: Effect is hidden when gore is disabled.
 
 **OneShotAudio** :ref:`Master Bundle Pointer <doc_data_masterbundleptr>`: AudioClip or OneShotAudioDefinition to play alongside effect. Useful for audio-only effects, in which case Effect prefab is unnecessary and can be excluded.
 

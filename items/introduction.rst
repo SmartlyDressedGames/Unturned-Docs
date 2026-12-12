@@ -78,8 +78,8 @@ Properties
      - :ref:`flag <doc_data_flag>`
      - *deprecated*
    * - :ref:`Bypass_Hash_Verification <doc_item_asset_intro:bypass_hash_verification>`
-     - :ref:`bool <doc_data_builtin_types>`
-     - ``false``
+     - :ref:`flag <doc_data_flag>`
+     -
    * - :ref:`Bypass_ID_Limit <doc_item_asset_intro:bypass_id_limit>`
      - :ref:`flag <doc_data_flag>`
      -
@@ -302,8 +302,8 @@ Maximum capacity for container-like items, such as ammunition boxes. Typically u
 
 .. _doc_item_asset_intro:bypass_hash_verification:
 
-Bypass_Hash_Verification :ref:`bool <doc_data_builtin_types>` ``false``
-:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Bypass_Hash_Verification :ref:`flag <doc_data_flag>`
+::::::::::::::::::::::::::::::::::::::::::::::::::::
 
 Disable hash verification check, and allow for mismatched files.
 
