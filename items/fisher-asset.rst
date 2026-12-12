@@ -31,7 +31,7 @@ Fishing poles can use quest rewards. Refer to :ref:`Rewards <doc_npc_asset_rewar
 
 **Fish_Bite_Interval_Multiplier** *float*: Multiplier for interval before a fish takes the bait. Defaults to 1.
 
-**FishingRewardMode** *enum*: ``Rod`` or ``WaterVolumes``. Defaults to ``Rod`` for backwards compatibility.
+**Fishing_Reward_Mode** *enum*: ``Rod`` or ``WaterVolumes``. Defaults to ``Rod`` for backwards compatibility.
 
 ``Rod``: Fishing rod itself defines rewards. Ignore per-volume rewards.
 
