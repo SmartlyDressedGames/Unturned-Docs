@@ -11,7 +11,7 @@ Properties in a conditions list are named in the format of ``ConditionPrefix_#_P
 
 **Condition_#_Type** *enum* (``Compare_Flags``, ``Date_Counter``, ``Flag_Bool``, ``Flag_Short``, ``Currency``, ``Experience``, ``Item``, ``Kills_Animal``, ``Kills_Horde``, ``Kills_Object``, ``Kills_Player``, ``Kills_Tree``, ``Kills_Zombie``, ``Player_Life_Food``, ``Player_Life_Health``, ``Player_Life_Stamina``, ``Player_Life_Virus``, ``Player_Life_Water``, ``Quest``, ``Reputation``, ``Skillset``, ``Holiday``, ``Time_Of_Day``, ``Volume_Overlap``, ``Weather_Blend_Alpha``, ``Weather_Status``): Specify the type of condition. Like other indexed properties, indicing starts at ``0``.
 
-**Condition_#_Reset** *flag*: Set back to equivalent of 0 when completed.
+**Condition_#_Reset** *flag*: Varies by function depending on the flag type. If left unspecified, it has no effect when used on this flag type.
 
 **Condition_#_Logic** *enum* (``Less_Than``, ``Less_Than_Or_Equal_To``, ``Equal``, ``Not_Equal``, ``Greater_Than_Or_Equal_To``, ``Greater_Than``): Compare current state to target state.
 
@@ -227,6 +227,16 @@ Quest
 **Condition_#_Status** *enum* (``None``, ``Active``, ``Ready``, ``Completed``): Current state of the quest.
 
 **Condition_#_Ignore_NPC** *flag*: Player does not need to be talking to an NPC within 20 meters for the quest to be completable and turned in.
+
+**Condition_#_Reset** *flag*:
+
+- ``None``: Logs an error on asset load.
+
+- ``Active``: The quest is abandoned and status is marked None.
+
+- ``Ready``: The quest is turned in, and status is marked as Completed.
+
+- ``Completed``: Quest status is marked None.
 
 Reputation
 ``````````
