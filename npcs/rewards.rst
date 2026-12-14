@@ -44,6 +44,8 @@ Flag_Math
 
 ``Random_Exclusive`` operation: Set flag A to random number between the value of A and B, excluding B. For example if A is 1 and B is 3 the random number could be 1 or 2. If the value of A and B are the same then the exclusion rule is ignored.
 
+**Reward_#_TextFormat** *enum* (``None``, ``FlagValues``): None by default, which uses the text as-is. If FlagValues is set, then flag is is formatted into ``{0}`` and flab B (or its fallback) is formated into ``{1}``.
+
 Flag_Short
 ``````````
 
@@ -85,9 +87,9 @@ Airdrop
 
 **Reward_#_Use_Random_Airdrop_Node** *bool*: If true, call in airdrop at a random airdrop node placed in the level editor.
 
-**Reward_#_Cargo** *GUID or uint16*: Optional spawn table ID overriding which items to drop.
+**Reward_#_Cargo** *GUID or uint16*: Optional spawn table ID overriding which items to drop. If unspecified, falls back to the selected cargo node's spawn table.
 
-**Reward_#_Spawnpoint** *string*: Location to call in the airdrop, using the spawnpoint name as set in the nodes level editor.
+**Reward_#_Spawnpoint** *string*: Location to call in the airdrop, using the spawnpoint name as set in the nodes level editor. If unspecified, falls back to the player's position.
 
 Currency
 ````````
@@ -98,7 +100,7 @@ Refer to :ref:`Currency <doc_assets_currency>` documentation.
 
 **Reward_#_GUID** *string*: GUID of currency asset.
 
-**Reward_#_Value** *int*: Amount of currency to reward.
+**Reward_#_Value** *uint16*: Amount of currency to reward.
 
 Cutscene Mode
 `````````````
@@ -146,7 +148,7 @@ Experience
 
 **Reward_#_Type** *enum* (``Experience``)
 
-**Reward_#_Value** *int*: Amount of experience to reward.
+**Reward_#_Value** *uint16*: Amount of experience to reward.
 
 Item
 ````
@@ -155,7 +157,7 @@ Item
 
 **Reward_#_ID** *uint16*: ID of item to reward.
 
-**Reward_#_Amount** *int*: Amount of item to reward.
+**Reward_#_Amount** *byte*: Amount of item to reward.
 
 **Reward_#_Auto_Equip** *bool*: If true, the item should be automatically equipped by the player (if possible). Auto-equipping isn't possible if another item in the same slot is already equipped. Defaults to false.
 
@@ -180,7 +182,7 @@ Item_Random
 
 **Reward_#_ID** *uint16*: ID of spawn table that the random item reward should come from.
 
-**Reward_#_Amount** *int*: Amount of item to reward.
+**Reward_#_Amount** *byte*: Amount of item to reward.
 
 **Reward_#_Auto_Equip** *bool*: If true, the item should be automatically equipped by the player (if possible). Auto-equipping isn't possible if another item in the same slot is already equipped. Defaults to false.
 
@@ -192,6 +194,8 @@ Hint
 **Reward_#_Type** *enum* (``Hint``)
 
 **Reward_#_Text** :ref:`doc_data_richtext`: Debug text that is shown when the asset's :ref:`localization file <doc_npc_asset_rewards:localization>` is empty. If a localization file has been included then the localized text is used instead.
+
+**Reward_#_TextId** *string*: Key for translated hints when the owning asset has localization loaded.
 
 **Reward_#_Duration** *float*: Duration of the hint, in seconds. Defaults to 2 seconds.
 
@@ -243,7 +247,7 @@ Player Spawnpoint
 
 **Reward_#_ID** *string* Override the player's default spawn location, using the ID of a spawnpoint node or the name of a map location node, as set in the level editor. For example, ``Liberator_Jet``. Saved and loaded between sessions. If empty, the override is removed and the default spawns are used. The ``SetNpcSpawnId`` admin command is useful for testing this.
 
-.. hint:: On the Buak map, the player can talk with Kira to claim a room in the Factory using this reward type.
+.. hint:: On the Buak map, the player can talk with Kira to claim a room in the Factory using this reward type. It is also useful for setting temporary spawnpoints in special, out-of-bounds map areas.
 
 Quest
 `````
@@ -293,7 +297,7 @@ Vehicle
 
 **Reward_#_ID** : ID of Vehicle to be given.
 
-**Reward_#_Spawnpoint** *string*: Location to spawn the vehicle in as a reward, using the ID of a spawnpoint node as set in the level editor. For example, ``Liberator_Jet``. If an ID is not provided, the vehicle will spawn above the NPC.
+**Reward_#_Spawnpoint** *string*: Location to spawn the vehicle in as a reward, using the ID of a spawnpoint node as set in the level editor. For example, ``Liberator_Jet``. If an ID is not provided, the vehicle will spawn above the NPC. If unspecified, falls back to the player's position.
 
 **Reward_#_PaintColor** *color*: If set, overrides color of spawned vehicle. Vehicle redirector asset's ``SpawnPaintColor`` and vehicle asset's ``DefaultPaintColors`` are bypassed.
 
@@ -312,7 +316,7 @@ Respawns zombie(s) at named Spawnpoint nodes. If insufficient dead zombies are a
 
 **Reward_#_LevelTableOverride** *int*: Unique ID of a zombie type shown in the level editor. If set, the zombie spawned will use that type. Defaults to -1.
 
-**Reward_#_SpawnQuantity** *int*: Amount of zombies to spawn.
+**Reward_#_SpawnQuantity** *int*: Amount of zombies to spawn. Defaults to one.
 
 **Reward_#_CooldownId** *string*: If set, only spawn if a named global cooldown (shared between all players) has passed.
 
