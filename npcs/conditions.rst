@@ -7,6 +7,8 @@ Conditions can be held by NPCs, interactable objects, and item blueprints. Each 
 
 Properties in a conditions list are named in the format of ``ConditionPrefix_#_PropertyName``. For most conditions lists the prefix is ``Condition``, such as ``Condition_#_Type``. This is not always the case, such as for :ref:`blueprints <doc_item_asset_blueprints>` which use ``Blueprint_#_Conditions``.
 
+Conditions that have not yet been assigned a value are considered unset. An unset flag is distinct from a flag's default value, such as 0 or false. Certain flag types allow unset flags to be treated specially through an ``Allow_Unset`` option.
+
 **Conditions** *byte*: Total number of conditions. There should be a number of ``Condition_#_Type`` properties equal to this value.
 
 **Condition_#_Type** *enum* (``Compare_Flags``, ``Date_Counter``, ``Flag_Bool``, ``Flag_Short``, ``Currency``, ``Experience``, ``Item``, ``Kills_Animal``, ``Kills_Horde``, ``Kills_Object``, ``Kills_Player``, ``Kills_Tree``, ``Kills_Zombie``, ``Player_Life_Food``, ``Player_Life_Health``, ``Player_Life_Stamina``, ``Player_Life_Virus``, ``Player_Life_Water``, ``Quest``, ``Reputation``, ``Skillset``, ``Holiday``, ``Time_Of_Day``, ``Volume_Overlap``, ``Weather_Blend_Alpha``, ``Weather_Status``): Specify the type of condition. Like other indexed properties, indicing starts at ``0``.
@@ -23,17 +25,19 @@ Flags
 Compare_Flags
 `````````````
 
-Compare left-hand flag A, to right-hand flag B.
+Compare two ``Flag_Short`` values: left-hand flag A, to right-hand flag B.
 
 **Condition_#_Type** *enum* (``Compare_Flags``)
 
 **Condition_#_A_ID** *uint16*: Left-hand flag ID.
 
-**Condition_#_Allow_A_Unset** *bool*: Pass condition flag onto player, if they do not have the flag already.
+**Condition_#_Allow_A_Unset** *bool*: Specifies whether an unset flag A should be interpreted as 0 when evaluating the comparison. If unset is not permitted, the comparison fails when flag A is unset.
 
 **Condition_#_B_ID** *uint16*: Right-hand flag ID.
 
-**Condition_#_Allow_B_Unset** *bool*: Pass condition if player does not have the flag yet.
+**Condition_#_Allow_B_Unset** *bool*: Specifies whether an unset flag B should be interpreted as 0 when evaluating the comparison. If unset is not permitted, the comparison fails when flag B is unset.
+
+**Condition_#_Reset** *flag*: Unsets both A and B flags.
 
 Date_Counter
 ````````````
@@ -51,7 +55,7 @@ For example, an in-game event can be configured to occur every 4th and 5th day b
 Flag_Bool
 `````````
 
-Boolean flag condition.
+Boolean flag condition. Boolean flags are stored as short values, they are evaluated as true, only when the stored value is 1. Any other value evaluates false.
 
 **Condition_#_Type** *enum* (``Flag_Bool``)
 
@@ -59,7 +63,9 @@ Boolean flag condition.
 
 **Condition_#_Value** *bool*: Target value, as a boolean.
 
-**Condition_#_Allow_Unset** *flag*: Pass condition if player does not have the flag yet.
+**Condition_#_Allow_Unset** *flag*: Specifies if the condition should pass if the flag has not been set, regardless of the configured target value.
+
+**Condition_#_Reset** *flag*: Unsets the flag.
 
 Flag_Short
 ``````````
@@ -72,7 +78,9 @@ Short flag condition.
 
 **Condition_#_Value** *int16*: Target value for the flag, as a 16-bit signed integer.
 
-**Condition_#_Allow_Unset** *flag*: Pass condition if player does not have the flag yet.
+**Condition_#_Allow_Unset** *flag*: Specifies if the condition should pass if the flag has not been set, regardless of the configured target value.
+
+**Condition_#_Reset** *flag*: Unsets the flag.
 
 Player
 ------
@@ -86,23 +94,29 @@ Refer to :ref:`Currency <doc_assets_currency>` documentation.
 
 **Condition_#_GUID** *string*: GUID of currency asset.
 
-**Condition_#_Value** *int*: Target value, in terms of currency.
+**Condition_#_Value** *uint32*: Target value, in terms of currency.
+
+**Condition_#_Reset** *flag*: Removes the specified quantity of currency from the player's inventory.
 
 Experience
 ``````````
 
 **Condition_#_Type** *enum* (``Experience``)
 
-**Condition_#_Value** *int*: Target value, in terms of experience.
+**Condition_#_Value** *uint32*: Target value, in terms of experience.
+
+**Condition_#_Reset** *flag*: Spends the specified experience.
 
 Item
 ````
 
 **Condition_#_Type** *enum* (``Item``)
 
-**Condition_#_ID** *uint16*: ID of item to search player's inventory for.
+**Condition_#_ID** *uint16* or *string*: numeric ID or GUID of item to search player's inventory for.
 
 **Condition_#_Amount** *int*: Quantity of the item required.
+
+**Condition_#_Reset** *flag*: Removes the specified quantity of the item from the player's inventory.
 
 Kills_Animal
 ````````````
@@ -111,9 +125,11 @@ Kills_Animal
 
 **Condition_#_ID** *uint16*: ID of short flag to track stat.
 
-**Condition_#_Value** *int*: Target value, in terms of animal kills.
+**Condition_#_Value** *uint16*: Target value, in terms of animal kills.
 
-**Condition_#_Animal** *uint16*: ID of animal required.
+**Condition_#_Animal** *uint16* or *string*: Numeric ID or GUID of the animal required.
+
+**Condition_#_Reset** *flag*: Unsets the tracking flag.
 
 Kills_Horde
 ```````````
@@ -122,9 +138,11 @@ Kills_Horde
 
 **Condition_#_ID** *uint16*: ID of short flag to track stat.
 
-**Condition_#_Value** *int*: Target value, in terms of beacons completed.
+**Condition_#_Value** *uint16*: Target value, in terms of beacons completed.
 
 **Condition_#_Nav** *byte*: Index of the navmesh that beacons should be completed in, seen as visible in the level editor.
+
+**Condition_#_Reset** *flag*: Unsets the tracking flag.
 
 Kills_Object
 ````````````
@@ -133,11 +151,13 @@ Kills_Object
 
 **Condition_#_ID** *uint16*: ID of short flag to track stat.
 
-**Condition_#_Value** *int*: Target value, in terms of object destructions.
+**Condition_#_Value** *uint16*: Target value, in terms of object destructions.
 
 **Condition_#_Object** *string*: GUID of object required.
 
 **Condition_#_Nav** *byte*: Index of the navmesh that objects should be destroyed in, seen as visible in the level editor.
+
+**Condition_#_Reset** *flag*: Unsets the tracking flag.
 
 Kills_Player
 ````````````
@@ -146,7 +166,9 @@ Kills_Player
 
 **Condition_#_ID** *uint16*: ID of short flag to track stat.
 
-**Condition_#_Value** *int*: Target value, in terms of player kills.
+**Condition_#_Value** *uint16*: Target value, in terms of player kills.
+
+**Condition_#_Reset** *flag*: Unsets the tracking flag.
 
 Kills_Tree
 ``````````
@@ -155,9 +177,11 @@ Kills_Tree
 
 **Condition_#_ID** *uint16*: ID of short flag to track stat.
 
-**Condition_#_Value** *int*: Target value, in terms of resource destructions.
+**Condition_#_Value** *uint16*: Target value, in terms of resource destructions.
 
 **Condition_#_Tree** *string*: GUID of resource required.
+
+**Condition_#_Reset** *flag*: Unsets the tracking flag.
 
 Kills_Zombie
 ````````````
@@ -166,11 +190,11 @@ Kills_Zombie
 
 **Condition_#_ID** *uint16*: ID of short flag to track stat.
 
-**Condition_#_Value** *int*: Target value, in terms of zombies killed.
+**Condition_#_Value** *uint16*: Target value, in terms of zombies killed.
 
 **Condition_#_Zombie** *enum* (``Acid``, ``Boss_All``, ``Boss_Electric``, ``Boss_Elver_Stomper``, ``Boss_Fire``, ``Boss_Magma``, ``Boss_Nuclear``, ``Boss_Spirit``, ``Boss_Wind``, ``Burner``, ``Crawler``, ``DL_Blue_Volatile``, ``DL_Red_Volatile``, ``Flanker_Friendly``, ``Flanker_Stalk``, ``Mega``, ``None``, ``Normal``, ``Spirit``, ``Sprinter``): Type of zombie required.
 
-**Condition_#_Spawn_Quantity** *int*: Number of zombies to spawn. Defaults to 1.
+**Condition_#_Spawn_Quantity** *uint16*: Number of zombies to spawn. Defaults to 1.
 
 **Condition_#_Nav** *byte*: Index of the navmesh that zombies should be killed in, seen as visible in the level editor.
 
@@ -180,7 +204,9 @@ Kills_Zombie
 
 **Condition_#_Spawn** *flag*: Specified if the zombie type should be forcefully generated upon entering the area, which will then be deleted upon leaving the area.
 
-**Condition_#_LevelTableOverride** *int*: Unique ID of a zombie type shown in the level editor. If set, the zombie spawned will use that type. Defaults to -1.
+**Condition_#_LevelTableOverride** *uint16*: Unique ID of a zombie type shown in the level editor. If set, the zombie spawned will use that type. Defaults to -1.
+
+**Condition_#_Reset** *flag*: Unsets the tracking flag.
 
 Player_Life_Food
 ````````````````
