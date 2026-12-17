@@ -22,3 +22,6 @@ How does it work?
 Connecting by Server Code utilizes `Steam Datagram Relay (SDR) <https://partner.steamgames.com/doc/features/multiplayer/steamdatagramrelay>`_. To quote that page:
 
 	*Relaying the traffic protects your servers and players from DoS attack, because IP addresses are never revealed. All traffic you receive is authenticated, encrypted, and rate-limited. Furthermore, for a surprisingly high number of players, we can also find a faster route through our network, which actually improves player ping times.*
+
+.. warning::
+	SDR's protections don't extend to separate HTTP requests made to third-party services. This means that if your server uses plugins or mods that make HTTP requests to external services, IP addresses will still be revealed to those services.
